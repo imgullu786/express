@@ -1,13 +1,9 @@
 import express from "express";
+import { getAllTodos, createTodo } from "../contollers/todo.controller.js";
 
 const router = express.Router();
 
-router.get("/", (req, res) => {
-    res.status(200).json({ message: "Todo GET route" });
-});
-
-router.post("/", (req, res) => {
-    res.status(200).json({ message: "Todo POST route" });
-});
+router.get("/", getAllTodos);
+router.post("/", createTodo);
 
 export default router;
